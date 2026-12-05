@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+outputs/
+*.ckpt
+logs/
+lightning_logs/
+*.log
+data/processed/
+data_splits/
+raw/
+.DS_Store

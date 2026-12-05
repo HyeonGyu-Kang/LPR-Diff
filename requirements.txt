@@ -1,0 +1,10 @@
+torch>=2.0
+lightning>=2.0
+omegaconf>=2.3
+huggingface_hub
+einops
+numpy
+tqdm
+# DiT backbone uses FlashAttention (CUDA). Install matching your torch/CUDA build:
+#   pip install flash-attn --no-build-isolation
+flash-attn

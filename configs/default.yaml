@@ -1,0 +1,38 @@
+# LPR-Diff default config. train.py reads `model` + `train`; generate.py reads
+# `sample` (and `train.seed`). CLI flags override any value below.
+
+model:
+  hidden_size: 128
+  cond_dim: 64
+  n_blocks: 4
+  n_heads: 4
+  dropout: 0.15
+  use_graph_emb: true       # KC-graph structural token-embedding channel
+  graph_emb_dim: 32
+  scdd_ratio: 0.2           # SCDD forward-process schedule
+  scdd_gamma: 1.0
+  scdd_t_peak: 0.5
+
+train:
+  seed: 0
+  max_steps: 3000
+  batch_size: 64
+  lr: 3.0e-4
+  weight_decay: 0.05
+  num_warmup_steps: 500
+  ema: 0.9999
+  val_check_interval: 50
+  patience: 20
+  precision: bf16-mixed
+  prereq_beta: 10.0         # L1 prerequisite-penalty weight (0 disables it)
+
+sample:
+  eta: 10                   # ZPD reweighting exponent
+  gamma: 20                 # reward-guidance temperature
+  total_steps: 8
+  guide_topk: 2
+  guidance_freq: 1
+  mastered_penalty: 2.0
+  grad_approx: true         # first-order Taylor predictor ratio (scores all K)
+  zpd_low: 0.65
+  zpd_high: 0.85
